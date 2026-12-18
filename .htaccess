@@ -8,6 +8,13 @@ RedirectMatch 404 ^/(\.git|README\.md|CNAME|\.nojekyll)(/|$)
 # The card pages moved to psychicpacks.com
 RedirectMatch 301 ^/cards/(.*)$ https://psychicpacks.com/cards/$1
 
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 30 days"
